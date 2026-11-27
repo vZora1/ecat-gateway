@@ -1,0 +1,21 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 ecat-gateway contributors
+#
+# REFERENCE EXAMPLE: SysV init script for boards without systemd.
+# Copy to /etc/init.d/S99ecat_gateway, adjust PREFIX, and make sure it runs
+# AFTER the IgH master's own init script (e.g. S99ethercat).
+
+PREFIX=/opt/ecat_gateway
+MANAGER="$PREFIX/ecat_gateway.sh"
+
+case "$1" in
+    start|stop|restart|status)
+        [ -x "$MANAGER" ] || { echo "missing $MANAGER" >&2; exit 1; }
+        "$MANAGER" "$1"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+        ;;
+esac

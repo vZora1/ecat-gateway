@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Build + tests (no-hardware stub, GCC, Release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ libxml2-dev zlib1g-dev curl
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DECAT_IGH_STUB=ON
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  compiler-matrix:
+    name: Build (no-hardware stub, ${{ matrix.cxx }}, Debug)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+      CC: ${{ matrix.cxx == 'clang++' && 'clang' || 'gcc' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ clang libxml2-dev zlib1g-dev
+
+      - name: Configure
+        run: |
+          cmake -S . -B build-${{ matrix.cxx == 'clang++' && 'clang' || 'gcc' }} \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DECAT_IGH_STUB=ON
+
+      - name: Build
+        run: cmake --build build-${{ matrix.cxx == 'clang++' && 'clang' || 'gcc' }} -j"$(nproc)"

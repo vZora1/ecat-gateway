@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug (host)",
+      "description": "Native debug build; requires IgH master (IGH_ROOT, default /usr/local)",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release (host)",
+      "description": "Native release build; requires IgH master (IGH_ROOT, default /usr/local)",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "stub-debug",
+      "displayName": "Debug (no hardware stub)",
+      "description": "Native debug build against the bundled libethercat stub: no EtherCAT master, no hardware",
+      "binaryDir": "${sourceDir}/build/stub-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ECAT_IGH_STUB": "ON"
+      }
+    },
+    {
+      "name": "stub-release",
+      "displayName": "Release (no hardware stub)",
+      "description": "Native release build against the bundled libethercat stub: no EtherCAT master, no hardware",
+      "binaryDir": "${sourceDir}/build/stub-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ECAT_IGH_STUB": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug",        "configurePreset": "debug" },
+    { "name": "release",      "configurePreset": "release" },
+    { "name": "stub-debug",   "configurePreset": "stub-debug" },
+    { "name": "stub-release", "configurePreset": "stub-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "stub-debug",
+      "configurePreset": "stub-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "stub-release",
+      "configurePreset": "stub-release",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

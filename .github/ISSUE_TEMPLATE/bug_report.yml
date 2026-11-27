@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Bug report
+description: Something does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. For security issues please
+        follow SECURITY.md instead of filing a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual and the expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: |
+        Step-by-step (REST/WebSocket call sequence, Web UI actions, config,
+        slave/ESI setup). Include the relevant log excerpt (`/var/log/ecatd.log`
+        or stdout) and the affected `/master/status` output.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ecat_gateway version
+      description: "`ecatd --version`, or a commit hash"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Platform
+      description: Board/CPU, OS, kernel, IgH master version, libxml2/zlib, compiler
+    validations:
+      required: true
+  - type: dropdown
+    id: build-mode
+    attributes:
+      label: Build mode
+      options:
+        - Real IgH master (IGH_ROOT)
+        - No-hardware stub (ECAT_IGH_STUB=ON)
+    validations:
+      required: true
+  - type: textarea
+    id: slaves
+    attributes:
+      label: Slave / ESI details (if relevant)
+      description: |
+        Vendor/product codes, names, whether an ESI file matched, AL states.
+        Redact customer-specific data.

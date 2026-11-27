@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Unit]
+Description=EtherCAT Master Network Gateway (ecatd)
+Documentation=https://github.com/vZora1/ecat-gateway
+After=network.target
+# If your IgH EtherCAT master is started by its own unit, uncomment the next
+# two lines (and use the unit name your distribution ships):
+#Wants=ethercat.service
+#After=ethercat.service
+
+[Service]
+Type=simple
+# Self-contained install tree produced by `cmake --install` / scripts/install.sh
+WorkingDirectory=/opt/ecat_gateway
+ExecStart=/opt/ecat_gateway/bin/ecatd --config /opt/ecat_gateway/config/ecat_gateway.json
+Restart=on-failure
+RestartSec=2
+
+# mlockall(), SCHED_FIFO and /dev/EtherCAT<n> access
+User=root
+LimitMEMLOCK=infinity
+LimitRTPRIO=80
+
+[Install]
+WantedBy=multi-user.target

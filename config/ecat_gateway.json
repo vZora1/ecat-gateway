@@ -1,0 +1,33 @@
+{
+  "http": {
+    "listen": "0.0.0.0",
+    "port": 8080,
+    "threads": 2
+  },
+  "websocket": {
+    "enable": true,
+    "default_interval_ms": 200
+  },
+  "ethercat": {
+    "master_index": 0,
+    "default_mode": "freerun",
+    "default_cycle_us": 1000,
+    "op_timeout_ms": 15000,
+    "auto_rescan": true,
+    "rescan_debounce_ms": 3000,
+    "rescan_cooldown_ms": 10000
+  },
+  "esi": {
+    "dir": "esi"
+  },
+  "rt": {
+    "cpu": -1
+  },
+  "webui": {
+    "dir": "webui"
+  },
+  "log": {
+    "level": 2,
+    "file": ""
+  }
+}

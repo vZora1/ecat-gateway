@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later | Copyright (C) 2026 ecat-gateway contributors -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EtherCAT Master 控制台</title>
+  <link rel="stylesheet" href="css/app.css?v=8">
+</head>
+<body>
+  <header id="topbar">
+    <div class="status">
+      <span id="st-state" class="badge">stopped</span>
+      <span class="sep">|</span>
+      <span id="st-mode">mode: freerun</span>
+      <span class="sep">|</span>
+      <span id="st-cycle">1000 µs</span>
+      <span class="sep">|</span>
+      <span id="st-slaves">0 slaves</span>
+      <span class="sep">|</span>
+      <span id="st-op">0 OP</span>
+      <span class="sep">|</span>
+      <span id="st-link">link up</span>
+      <span class="sep">|</span>
+      <span id="st-stats">lat 0µs / exe 0µs</span>
+    </div>
+    <div class="controls">
+      <label id="lbl-compat" class="switch"
+             title="兼容性模式：启动主站时只按 Product Code + Serial 匹配 ESI 文件（忽略设备名 / vendor / revision / device_type）。用于 ESI 与固件设备名不一致的现场；切换后需「重启」主站才会重新匹配。">
+        <input id="ctl-compat" type="checkbox">
+        <span class="switch-track"><span class="switch-knob"></span></span>
+        <span class="switch-text">兼容模式</span>
+      </label>
+      <select id="ctl-mode" title="运行模式">
+        <option value="freerun">FreeRun</option>
+        <option value="dc">DC</option>
+      </select>
+      <input id="ctl-cycle" type="number" value="1000" min="50" max="1000000" step="50" title="通信周期 (µs)">
+      <span class="unit">µs</span>
+      <button id="btn-start">启动</button>
+      <button id="btn-stop">停止</button>
+      <button id="btn-restart">重启</button>
+      <button id="btn-rescan">重新扫描</button>
+      <button id="btn-estop" class="danger">急停</button>
+    </div>
+  </header>
+
+  <nav id="tabs"></nav>
+
+  <main id="content">
+    <div id="placeholder">尚未发现从站。点击「启动」后自动扫描，或点击「重新扫描」。</div>
+  </main>
+
+  <script type="module" src="js/app.js?v=25"></script>
+</body>
+</html>

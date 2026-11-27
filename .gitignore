@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Build trees
+build/
+cmake-build-*/
+out/
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.user
+# Local overrides (board-specific config must never be committed here)
+config/*.local.json
+*.local
+# Logs / runtime
+*.log

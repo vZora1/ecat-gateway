@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+name: Feature request
+description: Suggest an idea or a port
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening a feature request, check docs/architecture.md and
+        docs/porting.md — the project deliberately stays board-agnostic, and
+        some ideas belong in a port or in configuration instead of code.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what blocks you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: API shape, config keys, UI changes — as concrete as possible.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - REST/WebSocket API
+        - Web UI
+        - ESI / PDO handling
+        - Real-time loop / DC
+        - Porting / build
+        - Docs / tests
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: porting
+    attributes:
+      label: Porting impact
+      options:
+        - label: This request needs a hardware/board-specific piece (please describe how it can be made configurable)
+        - label: This request changes the external API contract
